@@ -1,0 +1,183 @@
+/* 키워드 페이지 스타일 */
+
+/* 색상 변수 정의 (index.css와 동일한 톤앤매너) */
+:root {
+    --primary-color: #87ceeb;
+    --dark-color: #1e3d59;
+    --text-color: #333;
+    --muted-color: #666;
+    --light-color: #f4f4f4;
+    --border-color: #e2e8f0;
+}
+
+/* 모든 요소의 기본 여백과 크기 계산 방식을 초기화합니다. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 페이지 전체의 글꼴, 줄 간격, 글자색과 배경을 설정합니다. */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: #f8fbfd;
+    
+    /* 1. 화면 전체 높이 채우기 & 2. Footer 아래 고정을 위한 핵심 설정 */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 헤더를 화면 위쪽에 고정하고 그림자를 추가합니다. */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* 페이지 제목을 가운데 정렬합니다. */
+header h1 {
+    padding: 15px 0 10px;
+    text-align: center;
+    font-size: 1.8rem;
+    color: var(--dark-color);
+}
+
+/* 내비게이션 바의 배경색과 안쪽 여백입니다. */
+nav {
+    background-color: var(--primary-color);
+    padding: 12px 0;
+}
+
+/* 내비게이션 링크를 가로로 배치합니다 (Flexbox) */
+nav > div,
+nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    list-style: none;
+}
+
+/* 내비게이션 링크의 기본 모양을 설정합니다. */
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.05rem;
+    padding: 6px 16px;
+    border-radius: 20px;
+    transition: background-color 0.3s ease;
+}
+
+/* 마우스를 올리거나 현재 페이지인 링크를 강조합니다. */
+nav a:hover,
+nav a[aria-current="page"] {
+    background-color: rgba(255, 255, 255, 0.3);
+    color: var(--dark-color);
+}
+
+/* 본문 너비를 제한하고 가운데에 배치합니다 (Flexbox) */
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* 콘텐츠 영역의 텍스트 정렬을 설정합니다. */
+main section {
+    text-align: center;
+}
+
+/* 섹션 제목에 밑줄을 표시합니다. */
+section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--primary-color);
+    display: inline-block;
+    padding-bottom: 5px;
+    color: var(--dark-color);
+}
+
+/* 질문과 답변을 카드처럼 보이게 만듭니다. */
+section dl {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    padding: 24px;
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+/* 질문(dt)의 글자와 왼쪽 포인트를 설정합니다. */
+section dt {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--dark-color);
+    margin-top: 18px;
+    position: relative;
+    padding-left: 14px;
+}
+
+/* 질문 앞에 하늘색 포인트를 표시합니다. */
+section dt::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 14px;
+    background-color: var(--primary-color);
+    border-radius: 3px;
+}
+
+section dt:first-child {
+    margin-top: 0;
+}
+
+/* 답변(dd)의 여백과 구분선을 설정합니다. */
+section dd {
+    margin-left: 14px;
+    margin-top: 6px;
+    color: #555;
+    font-size: 1rem;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+section dd:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+/* 푸터의 정렬, 여백, 배경색과 글자색을 설정합니다. */
+footer {
+    width: 100%;
+    text-align: center;
+    padding: 20px 0;
+    background-color: var(--light-color);
+    color: var(--muted-color);
+}
+
+/* --------------------------------------------------
+   태블릿 및 노트북/데스크톱 화면 (너비 768px 이상)
+-------------------------------------------------- */
+@media (min-width: 768px) {
+    /* 만약 한 섹션 안에 여러 dl 카드가 들어가는 구조라면 2열 Grid로 자동 배치 */
+    section .card-wrapper {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+    }
+}

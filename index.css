@@ -1,0 +1,219 @@
+/*
+  페이지 전체에서 공통으로 쓰는 색상 값을 정의합니다.
+  --primary-color: 메인 포인트 색상
+  --dark-color: 어두운 텍스트/배경용 색상
+  --text-color: 본문 글자색
+  --muted-color: 보조 텍스트 색상
+  --light-color: 연한 배경색
+*/
+:root {
+    --primary-color: #87ceeb;
+    --dark-color: #594a1e;
+    --text-color: #333;
+    --muted-color: #666;
+    --light-color: #f4f4f4;
+}
+
+/*
+  브라우저 기본 여백을 제거하고,
+  모든 요소의 width/height 계산을 padding, border 포함 기준으로 맞춥니다.
+  이렇게 해야 레이아웃이 예측 가능해집니다.
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/*
+  이미지가 컨테이너를 넘치지 않도록 하고,
+  비율을 유지하면서 폭에 맞춰 줄어들게 만드는 반응형 설정입니다.
+*/
+img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/*
+  [핵심 1] 페이지 전체 높이를 100vh로 채우고 세로 Flex 컨테이너로 설정합니다.
+*/
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: #f8fbfd;
+    
+    /* 화면 높이를 최소 100% 채우고 세로 배치 */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/*
+  헤더를 화면 상단에 고정(sticky)시켜 스크롤해도 계속 보이게 하고,
+  약한 그림자를 주어 카드처럼 보이도록 만듭니다.
+*/
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/*
+  사이트 제목 h1을 가운데 정렬하고,
+  진한 색으로 표시해 로고/브랜드 영역을 강조합니다.
+*/
+header h1 {
+    padding: 15px 0 10px;
+    font-size: 1.8rem;
+    text-align: center;
+    color: var(--dark-color);
+}
+
+/*
+  네비게이션 바 배경색과 내부 정렬을 설정합니다.
+  메뉴를 가운데 정렬하고, 클릭 가능한 링크를 버튼처럼 보이게 합니다.
+*/
+nav {
+    background-color: var(--primary-color);
+    padding: 12px 0;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    list-style: none;
+}
+
+nav a {
+    padding: 6px 16px;
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: bold;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+/*
+  메뉴 링크에 마우스를 올리거나 현재 페이지에 있는 메뉴 항목에 대해,
+  하이라이트 배경과 텍스트 색을 변경해 현재 위치를 표시합니다.
+*/
+nav a:hover,
+nav a[aria-current="page"] {
+    background-color: rgba(255, 255, 255, 0.3);
+    color: var(--dark-color);
+}
+
+/*
+  [핵심 2] flex: 1을 부여하여 남는 여백을 모두 차지하도록 만듭니다.
+  콘텐츠 양에 상관없이 footer가 항상 화면 맨 바닥으로 밀려납니다.
+*/
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/*
+  figure와 section 내부 콘텐츠를 가운데 정렬해
+  이미지, 텍스트, 카드들이 자연스럽게 배치되도록 합니다.
+*/
+figure,
+section {
+    text-align: center;
+}
+
+/*
+  각 섹션 제목을 메인 컬러 밑줄로 강조해
+  본문과 구분되도록 만들고, 가독성을 높입니다.
+*/
+section h2 {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--primary-color);
+    font-size: 1.5rem;
+}
+
+/*
+  Available Skills 영역에서 링크와 이미지를 적절히 제한하여
+  모바일 환경에서도 깨지지 않게 보이도록 합니다.
+*/
+section[aria-labelledby="skills-heading"] a {
+    display: inline-block;
+    max-width: 100%;
+}
+
+section[aria-labelledby="skills-heading"] img {
+    width: 100%;
+    max-width: 500px; /* 모바일에서 적절한 크기 제한 */
+}
+
+/*
+  GitHub 통계 영역은 기본적으로 세로로 쌓이는 1열 레이아웃으로 보이고,
+  각 통계 이미지를 가운데 정렬해 모바일에서 보기 편하게 구성합니다.
+*/
+section[aria-labelledby="github-heading"] ul {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    list-style: none;
+}
+
+section[aria-labelledby="github-heading"] li {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+section[aria-labelledby="github-heading"] img {
+    width: 100%;
+    max-width: 400px;
+}
+
+/*
+  [핵심 3] main이 flex: 1로 밀어주므로 자동으로 화면 최하단에 위치합니다.
+  위치를 방해하던 margin-top: 40px은 제거했습니다.
+*/
+footer {
+    width: 100%;
+    padding: 20px 0;
+    background-color: var(--light-color);
+    color: var(--muted-color);
+    text-align: center;
+}
+
+/* --------------------------------------------------
+   태블릿 및 노트북/데스크톱 화면 (너비 768px 이상)
+   - 화면이 넓어질수록 콘텐츠를 더 여유 있게 배치합니다.
+   - Skills 이미지는 조금 더 크게 보여주고,
+   - GitHub 통계는 그리드 형태로 나란히 배치해 가독성을 높입니다.
+-------------------------------------------------- */
+@media (min-width: 768px) {
+    /* Available Skills PC 크기 설정 */
+    section[aria-labelledby="skills-heading"] img {
+        max-width: 650px; /* 데스크톱에서는 더 큼직하게 표시 */
+    }
+
+    /* GitHub 통계 카드 Grid 레이아웃 변경 */
+    section[aria-labelledby="github-heading"] ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+    }
+
+    section[aria-labelledby="github-heading"] img {
+        max-width: 100%;
+    }
+}

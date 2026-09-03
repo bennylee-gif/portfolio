@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>JiYoung Lee</title>
+	<!-- 외부 CSS 파일을 연결해 페이지의 디자인을 적용합니다. -->
+	<link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+	<header>
+		<h1>JiYoung Lee</h1>
+		<!-- 페이지 사이를 이동하는 내비게이션 메뉴입니다. -->
+		<nav aria-label="main menu">
+			<ul>
+				<li><a href="index.html" aria-current="page">프로필</a></li>
+				<li><a href="keyword.html">나의 키워드</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<main>
+		<figure>
+			<!-- 외부 배너 이미지: URL query parameter로 모양, 크기, 문구를 설정합니다. -->
+			<img
+				src="https://capsule-render.vercel.app/api?type=waving&amp;color=auto&amp;height=300&amp;text=JiYoung%20Lee&amp;fontSize=70&amp;fontAlign=50&amp;fontAlignY=50&amp;desc=bennylee-gif&amp;descSize=20&amp;descAlign=80&amp;descAlignY=60"
+				alt="profile image of JiYoung Lee"
+			>
+		</figure>
+
+		<section aria-labelledby="skills-heading">
+			<!-- 사용 가능한 기술 아이콘을 보여주는 영역입니다. -->
+			<h2 id="skills-heading">Available Skills</h2>
+			<p>
+				<!-- 아이콘 제공 사이트로 연결되는 외부 링크입니다. -->
+				<a href="https://skillicons.dev" target="_blank" rel="noopener noreferrer">
+					<img
+						src="https://skillicons.dev/icons?i=c,css,github,git,gmail,html,instagram,ps,py,visualstudio&amp;theme=dark"
+						alt="available skills"
+					>
+				</a>
+			</p>
+		</section>
+
+		<section aria-labelledby="github-heading">
+			<!-- GitHub 활동 정보를 이미지 목록으로 보여주는 영역입니다. -->
+			<h2 id="github-heading">GitHub 활동</h2>
+			<ul>
+				<li><img src="https://github-readme-stats-fast.vercel.app/api?username=bennylee-gif&amp;show_icons=true&amp;theme=radical" alt="GitHub 통계"></li>
+				<li><img src="https://github-readme-stats-fast.vercel.app/api/streak?username=bennylee-gif&amp;theme=radical" alt="GitHub 연속 활동 통계"></li>
+				<li><img src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=bennylee-gif&amp;layout=compact&amp;theme=radical" alt="bennylee-gif가 사용하는 주요 프로그래밍 언어"></li>
+			</ul>
+		</section>
+	</main>
+
+	<footer>
+		<p>&copy; 2026 JiYoung Lee</p>
+	</footer>
+</body>
+</html>
